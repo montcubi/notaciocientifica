@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Notació Científica - 2n ESO</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+            padding: 2.5rem;
+            border-top: 10px solid #3b82f6;
+        }
+
+        .formula-display {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            font-size: 3.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            box-shadow: inset 0 4px 6px 0 rgba(0,0,0,0.4);
+        }
+
+        .badge {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .math-block {
+            font-size: 1.5rem;
+            padding: 1rem;
+            border-radius: 0.75rem;
+        }
+    </style>
+</head>
+<body class="text-slate-900 leading-tight">
+
+    <nav class="sticky top-0 bg-white shadow-md z-50 p-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <span class="text-2xl font-black text-blue-600">NOTACIÓ CIENTÍFICA</span>
+            <div class="space-x-4 hidden md:block">
+                <a href="#anatomia" class="hover:text-blue-600 font-bold">1. Anatomia</a>
+                <a href="#potencies" class="hover:text-blue-600 font-bold">2. Potències</a>
+                <a href="#conversio" class="hover:text-blue-600 font-bold">3. Conversió</a>
+                <a href="#operacions" class="hover:text-blue-600 font-bold">4. Operacions</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto p-6 pt-12">
+        
+        <!-- SECCIÓ 1: ANATOMIA -->
+        <section id="anatomia" class="section-card">
+            <h2 class="text-4xl font-black mb-6 text-slate-800">1. L'estructura del número</h2>
+            <div class="formula-display">
+                \( \mathbf{a} \cdot 10^{\mathbf{n}} \)
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mt-10">
+                <!-- Targeta de la Mantissa -->
+                <div class="bg-blue-50 p-8 rounded-3xl border-2 border-blue-100 shadow-sm">
+                    <h3 class="text-2xl font-extrabold text-blue-800 mb-4 underline">La Mantissa (a)</h3>
+                    <p class="text-xl mb-6">Ha de ser un número amb <strong>una sola xifra entera</strong> (del 1 al 9).</p>
+                    
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-2xl border-l-8 border-green-500 flex justify-between items-center shadow-sm">
+                            <span class="text-2xl font-bold italic">3,45</span>
+                            <span class="text-green-600 font-black">✅ SÍ</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-2xl border-l-8 border-red-500 flex justify-between items-center shadow-sm">
+                            <span class="text-2xl font-bold italic text-slate-400">0,12</span>
+                            <span class="text-red-600 font-black">❌ NO (< 1)</span>
+                        </div>
+                        <div class="p-4 bg-white rounded-2xl border-l-8 border-red-500 flex justify-between items-center shadow-sm">
+                            <span class="text-2xl font-bold italic text-slate-400">12,7</span>
+                            <span class="text-red-600 font-black">❌ NO (> 9,9)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Targeta de l'Exponent -->
+                <div class="bg-slate-50 p-8 rounded-3xl border-2 border-slate-100 shadow-sm flex flex-col justify-center">
+                    <h3 class="text-2xl font-extrabold text-slate-800 mb-4 underline">L'Exponent (n)</h3>
+                    <ul class="space-y-6 text-xl">
+                        <li class="flex items-start gap-3">
+                            <span class="text-3xl">🚀</span>
+                            <div><strong>Positiu (+):</strong> El número és gran. Multipliquem per 10.</div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-3xl">🔬</span>
+                            <div><strong>Negatiu (-):</strong> El número és petit. Dividim per 10.</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 2: RELACIÓ AMB POTÈNCIES (ACTUALITZADA) -->
+        <section id="potencies" class="section-card border-t-emerald-500">
+            <h2 class="text-4xl font-black mb-6 text-slate-800">2. Per què l'exponent negatiu?</h2>
+            <p class="text-xl mb-8">Recordeu la definició de potència amb exponent negatiu:</p>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- GRANS -->
+                <div class="bg-emerald-50 p-8 rounded-3xl border border-emerald-200">
+                    <h3 class="font-black text-emerald-800 text-2xl mb-6 text-center">Números Grans</h3>
+                    <div class="space-y-6 text-2xl font-bold">
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm">\(10^1 = 10\)</div>
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm">\(10^2 = 100\)</div>
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm">\(10^3 = 1000\)</div>
+                    </div>
+                </div>
+
+                <!-- PETITS AMB FRACCIONS -->
+                <div class="bg-red-50 p-8 rounded-3xl border border-red-200">
+                    <h3 class="font-black text-red-800 text-2xl mb-6 text-center">Números Petits</h3>
+                    <div class="space-y-6 text-2xl font-bold">
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm flex justify-center items-center gap-4">
+                            \(10^{-1} =\) <span class="text-blue-600">\(\frac{1}{10^1}\)</span> \( = 0,1\)
+                        </div>
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm flex justify-center items-center gap-4">
+                            \(10^{-2} =\) <span class="text-blue-600">\(\frac{1}{10^2}\)</span> \( = 0,01\)
+                        </div>
+                        <div class="bg-white p-4 rounded-xl text-center shadow-sm flex justify-center items-center gap-4">
+                            \(10^{-3} =\) <span class="text-blue-600">\(\frac{1}{10^3}\)</span> \( = 0,001\)
+                        </div>
+                    </div>
+                    <p class="mt-6 text-center text-red-700 text-lg font-bold italic">L'exponent negatiu indica una divisió!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 3: CONVERSIÓ -->
+        <section id="conversio" class="section-card border-t-amber-500">
+            <h2 class="text-4xl font-black mb-6 text-slate-800">3. Com moure la coma</h2>
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="bg-amber-50 p-8 rounded-3xl border-4 border-dashed border-amber-200">
+                    <span class="badge bg-amber-500 text-white mb-4 inline-block">Moure a l'ESQUERRA</span>
+                    <p class="text-4xl font-black my-4">\(347,1 \rightarrow 3,471 \cdot 10^{\mathbf{2}}\)</p>
+                    <p class="text-xl text-slate-700">Hem mogut 2 posicions. Com que el número original era gran, l'exponent és positiu.</p>
+                </div>
+                <div class="bg-red-50 p-8 rounded-3xl border-4 border-dashed border-red-200">
+                    <span class="badge bg-red-500 text-white mb-4 inline-block">Moure a la DRETA</span>
+                    <p class="text-4xl font-black my-4">\(0,0005 \rightarrow 5 \cdot 10^{\mathbf{-4}}\)</p>
+                    <p class="text-xl text-slate-700">Hem mogut 4 posicions. Com que el número era una fracció petita, l'exponent és negatiu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓ 4: OPERACIONS -->
+        <section id="operacions" class="section-card border-t-purple-600">
+            <h2 class="text-4xl font-black mb-8 text-slate-800">4. Operacions Matemàtiques</h2>
+
+            <!-- MULTI I DIVI -->
+            <div class="grid md:grid-cols-2 gap-8 mb-10">
+                <div class="bg-indigo-900 text-white p-10 rounded-3xl shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-4 text-indigo-300">Multiplicació</h3>
+                    <p class="text-xl mb-6">Multipliquem mantisses i <strong>SUMEM</strong> exponents.</p>
+                    <div class="bg-white/10 p-6 rounded-2xl text-2xl font-mono leading-relaxed">
+                        \((1,2 \cdot 10^{-1}) \cdot (3 \cdot 10^{3}) =\) <br>
+                        \((1,2 \cdot 3) \cdot 10^{-1+3} =\) <br>
+                        <span class="text-green-400">\(\mathbf{3,6 \cdot 10^{2}}\)</span>
+                    </div>
+                </div>
+
+                <div class="bg-indigo-900 text-white p-10 rounded-3xl shadow-2xl">
+                    <h3 class="text-3xl font-bold mb-4 text-indigo-300">Divisió</h3>
+                    <p class="text-xl mb-6">Dividim mantisses i <strong>RESTEM</strong> exponents.</p>
+                    <div class="bg-white/10 p-6 rounded-2xl text-2xl font-mono leading-relaxed">
+                        \((4,2 \cdot 10^{-1}) : (2 \cdot 10^{3}) =\) <br>
+                        \((4,2 : 2) \cdot 10^{-1-3} =\) <br>
+                        <span class="text-green-400">\(\mathbf{2,1 \cdot 10^{-4}}\)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUMA I RESTA -->
+            <div class="bg-rose-50 p-8 rounded-3xl border-2 border-rose-200">
+                <h3 class="text-3xl font-black text-rose-800 mb-6">Suma i Resta</h3>
+                <p class="text-2xl mb-6">⚠️ Recorda: L'exponent <strong>HA DE SER IGUAL</strong>.</p>
+                
+                <div class="flex flex-col md:flex-row gap-6">
+                    <div class="flex-1 bg-white p-8 rounded-2xl shadow-sm border-l-8 border-rose-500">
+                        <p class="text-sm text-slate-500 uppercase font-bold mb-4">Mateix exponent</p>
+                        <p class="text-3xl font-mono">
+                            \(2,3 \cdot 10^{-4} + 1,2 \cdot 10^{-4} =\)<br>
+                            \((2,3 + 1,2) \cdot 10^{-4} =\)<br>
+                            <span class="text-blue-600">\(\mathbf{3,5 \cdot 10^{-4}}\)</span>
+                        </p>
+                    </div>
+                    <div class="flex-1 bg-white p-8 rounded-2xl shadow-sm border-l-8 border-orange-500">
+                        <p class="text-sm text-slate-500 uppercase font-bold mb-4">Diferent exponent</p>
+                        <p class="text-xl">
+                            \(2,1 \cdot 10^{-1} + 2,2 \cdot 10^{-2}\)<br>
+                            <span class="text-orange-600 font-bold">Igualem a \(10^{-1}\):</span><br>
+                            \(2,1 \cdot 10^{-1} + 0,22 \cdot 10^{-1} =\)<br>
+                            <span class="text-blue-600 font-bold text-2xl">\(2,32 \cdot 10^{-1}\)</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECORDATORI FINAL -->
+        <div class="bg-blue-600 text-white p-10 rounded-3xl text-center mb-12 shadow-xl">
+            <h3 class="text-3xl font-black mb-4 italic">⚠️ ALERTA PER A L'EXAMEN!</h3>
+            <p class="text-2xl mb-4">Si el resultat és <span class="bg-white text-blue-600 px-3 py-1 rounded">\(12,4 \cdot 10^3\)</span>, <strong>NO</strong> està en notació científica!</p>
+            <p class="text-2xl font-bold underline decoration-yellow-400 underline-offset-8">Corregiu SEMPRE la mantissa al final!</p>
+        </div>
+
+    </main>
+
+    <script>
+        window.addEventListener("load", function() {
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false},
+                        {left: '\\(', right: '\\)', display: false},
+                        {left: '\\[', right: '\\]', display: true}
+                    ],
+                    throwOnError : false
+                });
+            }
+        });
+    </script>
+</body>
+</html>
